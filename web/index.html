@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self';" />
+  <title>Aarey Car Shed Lifecycle Audit — Multi-POV Observatory</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div>
+          <div class="kicker">Mumbai Metro Line 3 (Aqua Line) · 40-Year Lifecycle Audit · 2025 ₹ Crore</div>
+          <h1>Did the Aarey Car Shed Protests Have Economic &amp; Environmental Logic?</h1>
+          <p class="masthead-sub">A strictly neutral, reproducible observatory pairing six stakeholder POV lenses with live stress-testing of eight competing claims, dual-floodplain symmetry, embodied carbon physics, and a 10,000-run Monte Carlo model.</p>
+        </div>
+        <div class="masthead-links">
+          <button type="button" class="btn-ghost" id="btn-copy-link">Copy State Link</button>
+          <a class="btn-ghost" href="https://github.com/sanh2o/aarey-lifecycle-audit" rel="noopener noreferrer" target="_blank">GitHub Repo</a>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Observatory Sections">
+        <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Verdict</button>
+        <button type="button" class="tab-btn" data-tab="pov" role="tab" aria-selected="false">6 Stakeholder POVs</button>
+        <button type="button" class="tab-btn" data-tab="claims" role="tab" aria-selected="false">Test 8 Claims &amp; Sandbox</button>
+        <button type="button" class="tab-btn" data-tab="carbon" role="tab" aria-selected="false">Carbon &amp; Energy Physics</button>
+        <button type="button" class="tab-btn" data-tab="montecarlo" role="tab" aria-selected="false">Monte Carlo &amp; Sensitivity</button>
+        <button type="button" class="tab-btn" data-tab="methods" role="tab" aria-selected="false">Methods &amp; Sources</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Executive Finding · Neutral Empirical Baseline</span>
+        <h2>No as a pure depot site-swap; conditionally yes as an institutional lever for forest protection.</h2>
+        <p>When all 40-year financial, operational, land-litigation, embodied-carbon, and <strong>dual-floodplain</strong> costs are placed on one ledger, relocating the depot fails to beat Aarey Single-Decker in ~99% of 2015 ex-ante draws and 100% of 2020 ex-post draws. Yet winning 812 acres (328 ha) of Reserve Forest status creates a positive tail under ecological discounting (<code>r = 3.5%</code>) or high Mithi flood risk.</p>
+      </div>
+
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <div class="grid-2-wide">
+        <div class="card">
+          <h3>Line 3 Cost Overrun Attribution (₹23,136 → ₹37,276 cr)</h3>
+          <p class="card-sub">Decomposing the +₹14,140 cr (+61.1%) escalation. Hover bars for uncertainty bounds and primary evidence.</p>
+          <div class="chart-box" id="chart-waterfall"></div>
+        </div>
+        <div class="card">
+          <h3>Daily Delay Cost Audit (MMRCL ₹5.87 cr/day Claim)</h3>
+          <p class="card-sub">Reconciling the 31-month stay (Nov 2019–Jun 2022) against 16 months of COVID-19 overlap and actual 2025–2026 ridership.</p>
+          <div class="table-wrap" id="table-daily-audit"></div>
+          <div class="callout amber">
+            <strong>2024–2026 Empirical Split:</strong> Early-2026 Supreme Court clearance of Line 6's Kanjurmarg salt-pan land <em>vindicated</em> litigation-delay warnings, while actual Line 3 weekday ridership (1.4–2.2L/day vs. 13.9L DPR) <em>sharply lowered</em> near-term welfare and carbon claims.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>40-Year Discount-Rate Sensitivity &amp; Corner Check</h3>
+        <p class="card-sub">Total incremental social cost vs. Aarey Single-Decker (2025 ₹ cr). Negative NSV = alternative costs more than Option 1.</p>
+        <div class="table-wrap" id="table-discount-rates"></div>
+      </div>
+
+      <div class="card">
+        <h3>Why Alternative Sites Were Screened Out (2015–2020 Committees)</h3>
+        <div class="table-wrap" id="table-screening"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 6 STAKEHOLDER POVs -->
+    <section id="panel-pov" class="tab-panel" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Perspective Lens Switcher · Identical Physics, Different Priors</span>
+        <h2>Six coherent worldviews, one shared model.</h2>
+        <p>Select any stakeholder perspective below to see how discount rates, flood-tail valuation, land-title risk, and ridership assumptions move the verdict — and identify the <em>single assumption</em> that flips each camp's conclusion.</p>
+      </div>
+
+      <div class="pov-grid" id="pov-cards"></div>
+
+      <div class="card">
+        <h3>Net Social Value Across All 6 POVs &amp; Decision Frames</h3>
+        <p class="card-sub">Positive values (teal right of zero) favor the alternative or protest outcome; negative values (terracotta left) favor completing Aarey Single-Decker. Hover dots for exact ₹ crore breakdown.</p>
+        <div class="chart-box" id="chart-pov-matrix"></div>
+        <div class="legend-inline" id="legend-pov-matrix"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="pov-detail-title">Active POV Breakdown</h3>
+          <p class="card-sub" id="pov-detail-sub"></p>
+          <div class="table-wrap" id="pov-detail-table"></div>
+        </div>
+        <div class="card">
+          <h3>Dual-Floodplain Symmetry: Aarey (30 ha) vs. Kanjurmarg (41 ha)</h3>
+          <p class="card-sub">Kanjurmarg salt pans are CRZ-1B intertidal wetlands bordering Thane Creek — not ecologically free land. Values under active POV:</p>
+          <div id="pov-esv-compare"></div>
+          <div class="callout sage">
+            <strong>812-Acre Reserve Forest Option Value:</strong> Click any POV card above to load its parameters straight into the live sandbox tab and stress-test its flipping point.
+          </div>
+          <button type="button" class="btn-primary" id="btn-send-pov-sandbox">Open Active POV in Sandbox →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TEST 8 CLAIMS & SANDBOX -->
+    <section id="panel-claims" class="tab-panel" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Interactive Fact-Check Lab · Symmetric Scrutiny</span>
+        <h2>Stress-test 8 major claims from both sides against live equations.</h2>
+        <p>Every claim below updates dynamically as you move the 13 sandbox sliders on the right. Click <strong>Load Claim Setup</strong> to jump directly to that claim's stress test and try to make it pass or fail.</p>
+      </div>
+
+      <div class="claims-layout">
+        <div>
+          <div class="filter-row" id="claim-filters">
+            <button type="button" class="chip-btn active" data-camp="all">All 8 Claims</button>
+            <button type="button" class="chip-btn" data-camp="pro-aarey">4 Pro-Aarey / MMRCL</button>
+            <button type="button" class="chip-btn" data-camp="anti-aarey">4 Anti-Aarey / Activist</button>
+          </div>
+          <div id="claims-list"></div>
+        </div>
+
+        <aside class="sandbox-sticky">
+          <div class="card">
+            <h3>Live 13-Parameter Sandbox</h3>
+            <p class="card-sub">Load a stakeholder preset or drag sliders to recompute all lifecycle outcomes instantly.</p>
+            <div class="preset-strip" id="sandbox-presets"></div>
+            <div id="sandbox-sliders"></div>
+            <button type="button" class="btn-secondary" id="btn-reset-neutral">Reset to Neutral Central</button>
+          </div>
+
+          <div class="card">
+            <h3>Live NSV Decomposition (vs. Option 1)</h3>
+            <p class="card-sub">Exact incremental Net Social Value (2025 ₹ cr) under current slider settings.</p>
+            <div class="chart-box" id="chart-sandbox-bars"></div>
+            <div id="sandbox-readout" class="table-wrap"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 4: CARBON & ENERGY PHYSICS -->
+    <section id="panel-carbon" class="tab-panel" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Thermodynamic &amp; Grid Audit · 2025–2065</span>
+        <h2>Concrete dwarfs trees — and coal-grid electricity sets the ridership breakeven.</h2>
+        <p>Using IIT Bombay empirical modal-shift shares (weighted displaced EF = <strong>49.22 g CO₂/pkm</strong>) and 220 GWh/yr fixed underground station HVAC + net traction demand, Line 3 must carry <strong>10.75 lakh/day</strong> on India's 2025 grid to break even on carbon.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Operational CO₂ Balance vs. Daily Ridership</h3>
+          <p class="card-sub">Drag the interactive grid intensity slider below to see the exact carbon breakeven shift from 2025 coal toward 2065 renewables.</p>
+          <div class="slider-row">
+            <div class="slider-meta">
+              <label for="carbon-grid-slider">Grid Emission Factor (kg CO₂/kWh)</label>
+              <span class="slider-val" id="carbon-grid-val">0.72 kg/kWh</span>
+            </div>
+            <input type="range" id="carbon-grid-slider" min="0.20" max="0.90" step="0.01" value="0.72" />
+          </div>
+          <div class="chart-box" id="chart-carbon-curves"></div>
+          <div id="carbon-live-summary" class="callout"></div>
+        </div>
+
+        <div class="card">
+          <h3>The Embodied Carbon Paradox (Depot Options vs. Trees)</h3>
+          <p class="card-sub">Upfront concrete, steel, marine-clay earthfill, and 40-year dead runs relative to 2,318 felled trees (4,023 tCO₂ gross 40-yr debt).</p>
+          <div class="chart-box" id="chart-embodied-bars"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>40-Year Sapling Carbon Payback (50% SC-Audited Survival)</h3>
+          <p class="card-sub">20,000 saplings planted × 50% survival = 10,000 growing trees. Cumulative CO₂ sequestration crosses the 2,318-tree debt at <strong>Year 25</strong>.</p>
+          <div class="chart-box" id="chart-sapling-payback"></div>
+        </div>
+        <div class="card">
+          <h3>Empirical Modal Shift Breakdown (IIT Bombay)</h3>
+          <p class="card-sub">Only 8% of Mumbai Metro riders shift directly from private cars; 52% shift from suburban rail and buses.</p>
+          <div class="table-wrap" id="table-modal-shift"></div>
+          <div class="callout amber">
+            <strong>Reconciling 2.61L tCO₂/yr:</strong> Gross displaced road emissions at 13.9L/day equal <strong>270,927 tCO₂/yr</strong> — matching MMRCL's headline claim because electricity generation emissions were omitted.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MONTE CARLO & SENSITIVITY -->
+    <section id="panel-montecarlo" class="tab-panel" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Uncertainty Quantification · 10,000 Joint Runs (seed = 42)</span>
+        <h2>Full probability distributions and decisive sensitivity drivers.</h2>
+        <p>Correlated lognormal ecosystem values (<code>ρ = 0.55</code> Gaussian copula) capture shared Mumbai extreme-monsoon flood risk across both Aarey and Kanjurmarg. Use the button below to re-run a <strong>live 2,000-draw browser simulation</strong> centered on your current sandbox sliders.</p>
+      </div>
+
+      <div class="card">
+        <h3>4 Core Monte Carlo Verdicts (Baseline Pure-Python, 10,000 Runs)</h3>
+        <div class="grid-2" id="mc-grid">
+          <div>
+            <h4>1. 2015 Ex-Ante: Double-Decker vs. Single-Decker</h4>
+            <div class="chart-box" id="mc-hist-v1"></div>
+          </div>
+          <div>
+            <h4>2. 2015 Ex-Ante: Kanjurmarg Rev-Ext vs. Aarey</h4>
+            <div class="chart-box" id="mc-hist-v2b"></div>
+          </div>
+          <div>
+            <h4>3. 2019–20 Ex-Post: Relocate to Kanjurmarg vs. Finish Aarey</h4>
+            <div class="chart-box" id="mc-hist-v3"></div>
+          </div>
+          <div>
+            <h4>4. Actual 2014–26 Outcome (812-Ac Forest vs. Full Overrun)</h4>
+            <div class="chart-box" id="mc-hist-v4b"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h3>Interactive Custom Monte Carlo (Centered on Your Sandbox Sliders)</h3>
+            <p class="card-sub no-mb">Propagates local uncertainty around your chosen POV or sandbox configuration (2,000 deterministic draws in-browser).</p>
+          </div>
+          <button type="button" class="btn-primary" id="btn-run-custom-mc">Run 2,000-Draw Custom MC</button>
+        </div>
+        <div class="grid-2">
+          <div class="chart-box" id="mc-custom-v2b"></div>
+          <div class="chart-box" id="mc-custom-v4b"></div>
+        </div>
+        <div id="mc-custom-status" class="callout mt-sm">Click <strong>Run 2,000-Draw Custom MC</strong> to test uncertainty around your sandbox values.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tornado: 2015 Ex-Ante Kanjurmarg Rev-Ext (₹ cr swing)</h3>
+          <p class="card-sub">Land payout uncertainty alone swings the verdict by ₹7,862 cr — dwarfing every engineering or carbon input.</p>
+          <div class="chart-box" id="chart-tornado-v2b"></div>
+        </div>
+        <div class="card">
+          <h3>Tornado: Actual 2014–26 Outcome (₹ cr swing)</h3>
+          <p class="card-sub">Marginal Aarey flood/ecosystem value (<code>ρ = +0.83</code>) is the single decisive variable flipping the realized protest payoff.</p>
+          <div class="chart-box" id="chart-tornado-v4b"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>812-Acre (328 ha) Reserve Forest Payoff Matrix vs. ₹2,800 cr Overrun</h3>
+        <div class="table-wrap" id="table-rf-matrix"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: METHODS & SOURCES -->
+    <section id="panel-methods" class="tab-panel" role="tabpanel">
+      <div class="editorial-header">
+        <span class="editorial-kicker">Transparency, Equations &amp; Audit Trail</span>
+        <h2>Fully reproducible pure-Python + ES module parity.</h2>
+        <p>Every formula rendered in this browser runs identically in <code>engine/aarey_model.py</code> (stdlib-only Python 3) and <code>web/js/physics.js</code>, verified to within <code>±0.1 ₹ cr</code> by <code>node --test tests/test_web_parity.mjs</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Core Equations</h3>
+        <div class="formula-box">
+AF(r, T=40)       = (1 - (1 + r)^(-40)) / r
+G(r, R=20, T=40)  = sum_{t=1..40} min(t / 20, 1) * (1 + r)^(-t)
+CO2_Cost (₹ cr)   = ΔtCO2 × SCC (₹/t) / 10^7
+NSV_alt (₹ cr)    = -(ΔCapex_net + ΔLand + Sunk + ΔOpex_PV + ΔDelay + ΔESV_PV + ΔCO2_Cost)
+Actual_NSV (₹ cr) = 328 × enc × ESV_aarey × G(r) + 3 × ESV_aarey × AF(r) - Protest_Overrun
+BE_Ridership      = Fixed_Emissions(GWh × EF) / Net_Per_Lakh_Day_Savings(49.22 g/pkm - haul × EF)
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>SGNP Average vs. Marginal Audit (Gundimeda, IIT Bombay 2022)</h3>
+        <div class="table-wrap" id="table-sgnp-audit"></div>
+      </div>
+
+      <div class="card">
+        <h3>Primary Sources &amp; Empirical Anchors</h3>
+        <div class="source-list" id="sources-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>AareyLifecycleAudit · MIT License · Zero external CDNs · Strictly neutral public policy audit</div>
+    <div><a href="https://github.com/sanh2o/aarey-lifecycle-audit" target="_blank" rel="noopener noreferrer">Source &amp; Reproducibility</a> · <a href="https://github.com/sanh2o/aarey-lifecycle-audit/blob/main/docs/FULL_REPORT.md" target="_blank" rel="noopener noreferrer">Full Monograph</a></div>
+  </footer>
+
+  <div class="chart-tooltip" id="tooltip" role="status" aria-hidden="true"></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

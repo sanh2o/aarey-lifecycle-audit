@@ -1,0 +1,2173 @@
+{
+  "meta": {
+    "project": "AareyLifecycleAudit",
+    "version": "1.0.0",
+    "horizon_years": 40,
+    "currency": "Constant 2025 INR crore",
+    "seed": 42,
+    "mc_runs": 10000
+  },
+  "constants": {
+    "opt1_capex_cr": 700.0,
+    "aarey_area_ha": 30.0,
+    "dd_area_ha": 20.82,
+    "dd_saved_ha": 9.18,
+    "kanjur_area_ha": 41.0,
+    "rf_area_ha": 328.0,
+    "comm_saved_ha": 3.0,
+    "trees_felled_total": 2318,
+    "trees_dd": 446,
+    "trees_saved_dd": 1872,
+    "gross_40yr_tree_debt_t": 4022.6,
+    "tree_saved_dd_t": 3248.6,
+    "dd_embodied_t": 80000.0,
+    "kanjur_embodied_t": 125000.0,
+    "weighted_displaced_g_pkm": 49.22,
+    "avg_trip_km": 12.0,
+    "equiv_days_yr": 330.0,
+    "base_total_gwh_yr": 220.0,
+    "station_aux_gwh_yr": 125.0,
+    "base_traction_gwh_yr": 95.0,
+    "dead_run_40yr_co2_t": 177352.0
+  },
+  "module1_cost_attribution": {
+    "dpr_2013_cr": 23136.0,
+    "revised_2022_cr": 33405.82,
+    "final_2025_cr": 37276.0,
+    "total_overrun_cr": 14140.0,
+    "total_overrun_pct": 61.1,
+    "drivers": [
+      {
+        "id": "geology_tbm_scope",
+        "label": "Hard basalt TBM, 8-coach stations & civil (Pkgs 1\u20137)",
+        "short_label": "Geology & Scope",
+        "central_cr": 5100.0,
+        "low_cr": 4200.0,
+        "high_cr": 5500.0,
+        "share_pct": 36.1
+      },
+      {
+        "id": "covid_pandemic",
+        "label": "COVID-19 lockdowns, labor migration & supply shock",
+        "short_label": "COVID-19 Shock",
+        "central_cr": 3400.0,
+        "low_cr": 2800.0,
+        "high_cr": 3800.0,
+        "share_pct": 24.0
+      },
+      {
+        "id": "macro_gst_fx",
+        "label": "Macro inflation, GST, land/R&R & JPY/INR FX",
+        "short_label": "Macro / GST / FX",
+        "central_cr": 2840.0,
+        "low_cr": 2200.0,
+        "high_cr": 3200.0,
+        "share_pct": 20.1
+      },
+      {
+        "id": "aarey_stay_delay",
+        "label": "Net incremental Aarey stay (~15 mo non-COVID overlap)",
+        "short_label": "Aarey Stay Delay",
+        "central_cr": 2800.0,
+        "low_cr": 1500.0,
+        "high_cr": 4200.0,
+        "share_pct": 19.8
+      }
+    ],
+    "daily_delay_audit": {
+      "mmrcl_claimed_cr_per_day": 5.87,
+      "jica_idc_cr_per_day": 0.82,
+      "contractor_idle_central_cr_per_day": 2.0,
+      "implied_dpr_welfare_cr_per_day": 3.05,
+      "actual_ridership_scaled_welfare_cr_per_day": 0.44,
+      "realistic_composite_cr_per_day": 3.42,
+      "stay_months_total": 31,
+      "covid_overlap_months": 16,
+      "net_incremental_months": 15,
+      "net_incremental_days": 457,
+      "naive_full_stay_days": 944,
+      "naive_mmrcl_full_stay_cr": 5541.3,
+      "net_mmrcl_incremental_cr": 2682.6,
+      "net_fiscal_only_cr": 1288.7,
+      "net_realistic_composite_cr": 1562.9
+    }
+  },
+  "module2_lifecycle": {
+    "discount_tables": {
+      "3.5%": {
+        "r": 0.035,
+        "af_40": 21.36,
+        "opt1_abs_social_cr": 2305.0,
+        "opt2_2015_inc_cr": 1162.4,
+        "opt3b_2015_free_inc_cr": 2463.3,
+        "opt3b_2015_exp_inc_cr": 4823.0,
+        "opt3a_2015_exp_inc_cr": 6378.0,
+        "opt3b_2020_exp_inc_cr": 9217.6,
+        "actual_2014_26_nsv_full_cr": 188.7,
+        "actual_2014_26_bcr_full": 1.07
+      },
+      "6.0%": {
+        "r": 0.06,
+        "af_40": 15.05,
+        "opt1_abs_social_cr": 1831.9,
+        "opt2_2015_inc_cr": 1244.1,
+        "opt3b_2015_free_inc_cr": 2754.8,
+        "opt3b_2015_exp_inc_cr": 5114.5,
+        "opt3a_2015_exp_inc_cr": 6180.6,
+        "opt3b_2020_exp_inc_cr": 9509.0,
+        "actual_2014_26_nsv_full_cr": -942.3,
+        "actual_2014_26_bcr_full": 0.66
+      },
+      "8.0%": {
+        "r": 0.08,
+        "af_40": 11.92,
+        "opt1_abs_social_cr": 1597.7,
+        "opt2_2015_inc_cr": 1284.5,
+        "opt3b_2015_free_inc_cr": 2899.0,
+        "opt3b_2015_exp_inc_cr": 5258.7,
+        "opt3a_2015_exp_inc_cr": 6082.9,
+        "opt3b_2020_exp_inc_cr": 9653.3,
+        "actual_2014_26_nsv_full_cr": -1469.9,
+        "actual_2014_26_bcr_full": 0.48
+      },
+      "10.0%": {
+        "r": 0.1,
+        "af_40": 9.78,
+        "opt1_abs_social_cr": 1436.8,
+        "opt2_2015_inc_cr": 1312.3,
+        "opt3b_2015_free_inc_cr": 2998.1,
+        "opt3b_2015_exp_inc_cr": 5357.8,
+        "opt3a_2015_exp_inc_cr": 6015.7,
+        "opt3b_2020_exp_inc_cr": 9752.4,
+        "actual_2014_26_nsv_full_cr": -1812.0,
+        "actual_2014_26_bcr_full": 0.35
+      }
+    },
+    "screening_matrix": [
+      {
+        "site": "BKC / Kalina (Mumbai Univ.)",
+        "area_ha": "25\u201330",
+        "status": "Rejected",
+        "constraint": "Twin TBM tunnels already bored past site; dismantling would cost several thousand crores + severe disruption."
+      },
+      {
+        "site": "Backbay Reclamation",
+        "area_ha": "25\u201330",
+        "status": "Rejected",
+        "constraint": "CRZ/coastal reclamation pushback, extreme land value, poor southern-terminus geometry."
+      },
+      {
+        "site": "Mumbai Port Trust (MbPT)",
+        "area_ha": "25\u201330",
+        "status": "Rejected",
+        "constraint": "Eastern seaboard location too far from Line 3 alignment; extreme dead mileage & unviable connector."
+      },
+      {
+        "site": "Pahadi Goregaon / SRPF",
+        "area_ha": "25\u201330",
+        "status": "Rejected",
+        "constraint": "Fragmented/encroached parcels below minimum continuous depot footprint; separate legal encumbrances."
+      },
+      {
+        "site": "Aarey Single-Decker",
+        "area_ha": "30.0",
+        "status": "Built",
+        "constraint": "2,318 trees felled; Mithi headwaters; \u20b9700 cr all-in depot; fastest critical-path delivery."
+      },
+      {
+        "site": "Aarey Double-Decker",
+        "area_ha": "20.82",
+        "status": "2015 Fallback",
+        "constraint": "446 trees (\u221281%); +\u20b9750 cr (2015) / ~\u20b91,000 cr (2025) capex; +80k tCO\u2082 embodied carbon."
+      },
+      {
+        "site": "Kanjurmarg Integrated",
+        "area_ha": "41.0 (102 ac)",
+        "status": "2015 Primary / 2020 Attempt",
+        "constraint": "Salt-pan litigation (SC cleared Line 6 only in early 2026); CRZ-1B wetland; +125k tCO\u2082 embodied; multi-line hub synergy."
+      }
+    ],
+    "kanjur_corner_checks_8pct": {
+      "free_land_0delay_3000credit_central_nsv_cr": -450.7,
+      "extreme_best_case_nsv_cr": 3300.1
+    }
+  },
+  "module3_carbon": {
+    "modal_shift": [
+      {
+        "label": "Suburban Rail (EMU)",
+        "share": 0.26,
+        "ef_g_pkm": 12.0
+      },
+      {
+        "label": "BEST Bus (CNG/EV)",
+        "share": 0.26,
+        "ef_g_pkm": 35.0
+      },
+      {
+        "label": "Two-Wheelers",
+        "share": 0.2,
+        "ef_g_pkm": 42.0
+      },
+      {
+        "label": "Auto / Taxi",
+        "share": 0.2,
+        "ef_g_pkm": 85.0
+      },
+      {
+        "label": "Private Cars",
+        "share": 0.08,
+        "ef_g_pkm": 145.0
+      }
+    ],
+    "tree_carbon": {
+      "standing_biomass_t": 1622.6,
+      "foregone_40yr_seq_t": 2400.0,
+      "gross_40yr_debt_t": 4022.6,
+      "mmrcl_20yr_seq_only_t": 1280.0,
+      "saplings_planted": 20000,
+      "sc_survival_pct": 50.0,
+      "surviving_saplings": 10000,
+      "payback_year": 25,
+      "sapling_40yr_cum_t": 6500.0
+    },
+    "sapling_curve": [
+      {
+        "year": 1,
+        "sapling_cum_t": 20.0,
+        "debt_cum_t": 1682.6
+      },
+      {
+        "year": 2,
+        "sapling_cum_t": 40.0,
+        "debt_cum_t": 1742.6
+      },
+      {
+        "year": 3,
+        "sapling_cum_t": 60.0,
+        "debt_cum_t": 1802.6
+      },
+      {
+        "year": 4,
+        "sapling_cum_t": 80.0,
+        "debt_cum_t": 1862.6
+      },
+      {
+        "year": 5,
+        "sapling_cum_t": 100.0,
+        "debt_cum_t": 1922.6
+      },
+      {
+        "year": 6,
+        "sapling_cum_t": 180.0,
+        "debt_cum_t": 1982.6
+      },
+      {
+        "year": 7,
+        "sapling_cum_t": 260.0,
+        "debt_cum_t": 2042.6
+      },
+      {
+        "year": 8,
+        "sapling_cum_t": 340.0,
+        "debt_cum_t": 2102.6
+      },
+      {
+        "year": 9,
+        "sapling_cum_t": 420.0,
+        "debt_cum_t": 2162.6
+      },
+      {
+        "year": 10,
+        "sapling_cum_t": 500.0,
+        "debt_cum_t": 2222.6
+      },
+      {
+        "year": 11,
+        "sapling_cum_t": 660.0,
+        "debt_cum_t": 2282.6
+      },
+      {
+        "year": 12,
+        "sapling_cum_t": 820.0,
+        "debt_cum_t": 2342.6
+      },
+      {
+        "year": 13,
+        "sapling_cum_t": 980.0,
+        "debt_cum_t": 2402.6
+      },
+      {
+        "year": 14,
+        "sapling_cum_t": 1140.0,
+        "debt_cum_t": 2462.6
+      },
+      {
+        "year": 15,
+        "sapling_cum_t": 1300.0,
+        "debt_cum_t": 2522.6
+      },
+      {
+        "year": 16,
+        "sapling_cum_t": 1460.0,
+        "debt_cum_t": 2582.6
+      },
+      {
+        "year": 17,
+        "sapling_cum_t": 1620.0,
+        "debt_cum_t": 2642.6
+      },
+      {
+        "year": 18,
+        "sapling_cum_t": 1780.0,
+        "debt_cum_t": 2702.6
+      },
+      {
+        "year": 19,
+        "sapling_cum_t": 1940.0,
+        "debt_cum_t": 2762.6
+      },
+      {
+        "year": 20,
+        "sapling_cum_t": 2100.0,
+        "debt_cum_t": 2822.6
+      },
+      {
+        "year": 21,
+        "sapling_cum_t": 2320.0,
+        "debt_cum_t": 2882.6
+      },
+      {
+        "year": 22,
+        "sapling_cum_t": 2540.0,
+        "debt_cum_t": 2942.6
+      },
+      {
+        "year": 23,
+        "sapling_cum_t": 2760.0,
+        "debt_cum_t": 3002.6
+      },
+      {
+        "year": 24,
+        "sapling_cum_t": 2980.0,
+        "debt_cum_t": 3062.6
+      },
+      {
+        "year": 25,
+        "sapling_cum_t": 3200.0,
+        "debt_cum_t": 3122.6
+      },
+      {
+        "year": 26,
+        "sapling_cum_t": 3420.0,
+        "debt_cum_t": 3182.6
+      },
+      {
+        "year": 27,
+        "sapling_cum_t": 3640.0,
+        "debt_cum_t": 3242.6
+      },
+      {
+        "year": 28,
+        "sapling_cum_t": 3860.0,
+        "debt_cum_t": 3302.6
+      },
+      {
+        "year": 29,
+        "sapling_cum_t": 4080.0,
+        "debt_cum_t": 3362.6
+      },
+      {
+        "year": 30,
+        "sapling_cum_t": 4300.0,
+        "debt_cum_t": 3422.6
+      },
+      {
+        "year": 31,
+        "sapling_cum_t": 4520.0,
+        "debt_cum_t": 3482.6
+      },
+      {
+        "year": 32,
+        "sapling_cum_t": 4740.0,
+        "debt_cum_t": 3542.6
+      },
+      {
+        "year": 33,
+        "sapling_cum_t": 4960.0,
+        "debt_cum_t": 3602.6
+      },
+      {
+        "year": 34,
+        "sapling_cum_t": 5180.0,
+        "debt_cum_t": 3662.6
+      },
+      {
+        "year": 35,
+        "sapling_cum_t": 5400.0,
+        "debt_cum_t": 3722.6
+      },
+      {
+        "year": 36,
+        "sapling_cum_t": 5620.0,
+        "debt_cum_t": 3782.6
+      },
+      {
+        "year": 37,
+        "sapling_cum_t": 5840.0,
+        "debt_cum_t": 3842.6
+      },
+      {
+        "year": 38,
+        "sapling_cum_t": 6060.0,
+        "debt_cum_t": 3902.6
+      },
+      {
+        "year": 39,
+        "sapling_cum_t": 6280.0,
+        "debt_cum_t": 3962.6
+      },
+      {
+        "year": 40,
+        "sapling_cum_t": 6500.0,
+        "debt_cum_t": 4022.6
+      }
+    ],
+    "carbon_curves": {
+      "r_grid": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.0,
+        8.5,
+        9.0,
+        9.5,
+        10.0,
+        10.5,
+        11.0,
+        11.5,
+        12.0,
+        12.5,
+        13.0,
+        13.5,
+        14.0,
+        14.5,
+        15.0,
+        15.5,
+        16.0,
+        16.5,
+        17.0,
+        17.5
+      ],
+      "series": {
+        "grid_2025": {
+          "ef": 0.72,
+          "breakeven_lakh": 10.75,
+          "net_t_yr": [
+            -150080.0,
+            -141760.0,
+            -133440.0,
+            -125120.0,
+            -116800.0,
+            -108480.0,
+            -100160.0,
+            -91840.0,
+            -83520.0,
+            -75200.0,
+            -66880.0,
+            -58560.0,
+            -52401.0,
+            -46241.0,
+            -40081.0,
+            -33921.0,
+            -27761.0,
+            -21601.0,
+            -15441.0,
+            -9281.0,
+            -3121.0,
+            3039.0,
+            9199.0,
+            15359.0,
+            21519.0,
+            27679.0,
+            33839.0,
+            39999.0,
+            46159.0,
+            52319.0,
+            58479.0,
+            64639.0,
+            70799.0,
+            76959.0,
+            83119.0
+          ]
+        },
+        "grid_2045": {
+          "ef": 0.535,
+          "breakeven_lakh": 6.95,
+          "net_t_yr": [
+            -109014.0,
+            -100327.0,
+            -91641.0,
+            -82955.0,
+            -74269.0,
+            -65582.0,
+            -56896.0,
+            -48210.0,
+            -39524.0,
+            -30837.0,
+            -22151.0,
+            -13465.0,
+            -6384.0,
+            698.0,
+            7779.0,
+            14860.0,
+            21941.0,
+            29023.0,
+            36104.0,
+            43185.0,
+            50266.0,
+            57348.0,
+            64429.0,
+            71510.0,
+            78592.0,
+            85673.0,
+            92754.0,
+            99835.0,
+            106917.0,
+            113998.0,
+            121079.0,
+            128160.0,
+            135242.0,
+            142323.0,
+            149404.0
+          ]
+        },
+        "grid_2065": {
+          "ef": 0.35,
+          "breakeven_lakh": 4.25,
+          "net_t_yr": [
+            -67947.0,
+            -58895.0,
+            -49842.0,
+            -40790.0,
+            -31737.0,
+            -22685.0,
+            -13632.0,
+            -4580.0,
+            4473.0,
+            13526.0,
+            22578.0,
+            31631.0,
+            39633.0,
+            47636.0,
+            55638.0,
+            63641.0,
+            71644.0,
+            79646.0,
+            87649.0,
+            95651.0,
+            103654.0,
+            111656.0,
+            119659.0,
+            127661.0,
+            135664.0,
+            143667.0,
+            151669.0,
+            159672.0,
+            167674.0,
+            175677.0,
+            183679.0,
+            191682.0,
+            199684.0,
+            207687.0,
+            215690.0
+          ]
+        }
+      }
+    },
+    "embodied_bars": [
+      {
+        "label": "MMRCL 20-yr\nseq. only",
+        "t_co2": 1280.0,
+        "color": "#5EA3A5"
+      },
+      {
+        "label": "2,318 trees\n(gross 40-yr)",
+        "t_co2": 4023.0,
+        "color": "#1A6B6D"
+      },
+      {
+        "label": "1-yr delay\n(@13.9L DPR)",
+        "t_co2": 38767.0,
+        "color": "#445B7E"
+      },
+      {
+        "label": "Double-Decker\nRCC slab",
+        "t_co2": 80000.0,
+        "color": "#C0553A"
+      },
+      {
+        "label": "Kanjurmarg\nconn. + 41 ha",
+        "t_co2": 125000.0,
+        "color": "#8C3220"
+      },
+      {
+        "label": "Kanjur 40-yr\ndead-run (3a)",
+        "t_co2": 177352.0,
+        "color": "#B58129"
+      }
+    ],
+    "mmrcl_claimed_annual_t": 261000.0,
+    "gross_displaced_at_dpr_13_9l_t": 270927.0
+  },
+  "module4_ecosystem": {
+    "sgnp_audit": {
+      "area_ha": 10300.0,
+      "total_asset_cr": 1500000.0,
+      "asset_per_ha_cr": 146.0,
+      "annual_flow_cr": 63417.0,
+      "recreation_yr_cr": 15721.0,
+      "air_health_yr_cr": 514.0,
+      "air_linear_per_ha_yr_cr": 0.05,
+      "water_treatment_yr_cr": 12.0,
+      "property_premium_yr_cr": 447.0,
+      "naive_30ha_cr": 4380.0,
+      "swiss_re_2005_cr": 2250.0,
+      "swiss_re_modern_repeat_cr": 20000.0
+    },
+    "aarey_tiers": [
+      {
+        "tier": "Conservative",
+        "per_ha_yr": 0.6,
+        "total_30ha_yr": 18.0,
+        "pv_r8": 214.6,
+        "pv_r35": 384.4
+      },
+      {
+        "tier": "Central",
+        "per_ha_yr": 2.5,
+        "total_30ha_yr": 75.0,
+        "pv_r8": 894.3,
+        "pv_r35": 1601.6
+      },
+      {
+        "tier": "High Flood",
+        "per_ha_yr": 8.0,
+        "total_30ha_yr": 240.0,
+        "pv_r8": 2861.9,
+        "pv_r35": 5125.2
+      }
+    ],
+    "kanjur_tiers": [
+      {
+        "tier": "Conservative",
+        "per_ha_yr": 0.4,
+        "total_41ha_yr": 16.4,
+        "pv_r8": 195.6,
+        "pv_r35": 350.2
+      },
+      {
+        "tier": "Central",
+        "per_ha_yr": 1.8,
+        "total_41ha_yr": 73.8,
+        "pv_r8": 880.0,
+        "pv_r35": 1576.0
+      },
+      {
+        "tier": "High Flood",
+        "per_ha_yr": 5.5,
+        "total_41ha_yr": 225.5,
+        "pv_r8": 2689.0,
+        "pv_r35": 4815.6
+      }
+    ]
+  },
+  "module5_reserve_forest": [
+    {
+      "enc_pct": 10,
+      "ha_saved": 32.8,
+      "r_pct": 3.5,
+      "cons": {
+        "gross": 310.0,
+        "net": -2490.0,
+        "bcr": 0.11
+      },
+      "cent": {
+        "gross": 1291.6,
+        "net": -1508.4,
+        "bcr": 0.46
+      },
+      "high": {
+        "gross": 4133.0,
+        "net": 1333.0,
+        "bcr": 1.48
+      }
+    },
+    {
+      "enc_pct": 10,
+      "ha_saved": 32.8,
+      "r_pct": 8.0,
+      "cons": {
+        "gross": 140.6,
+        "net": -2659.4,
+        "bcr": 0.05
+      },
+      "cent": {
+        "gross": 585.7,
+        "net": -2214.3,
+        "bcr": 0.21
+      },
+      "high": {
+        "gross": 1874.2,
+        "net": -925.8,
+        "bcr": 0.67
+      }
+    },
+    {
+      "enc_pct": 25,
+      "ha_saved": 82.0,
+      "r_pct": 3.5,
+      "cons": {
+        "gross": 717.3,
+        "net": -2082.7,
+        "bcr": 0.26
+      },
+      "cent": {
+        "gross": 2988.7,
+        "net": 188.7,
+        "bcr": 1.07
+      },
+      "high": {
+        "gross": 9563.8,
+        "net": 6763.8,
+        "bcr": 3.42
+      }
+    },
+    {
+      "enc_pct": 25,
+      "ha_saved": 82.0,
+      "r_pct": 8.0,
+      "cons": {
+        "gross": 319.2,
+        "net": -2480.8,
+        "bcr": 0.11
+      },
+      "cent": {
+        "gross": 1330.1,
+        "net": -1469.9,
+        "bcr": 0.48
+      },
+      "high": {
+        "gross": 4256.2,
+        "net": 1456.2,
+        "bcr": 1.52
+      }
+    },
+    {
+      "enc_pct": 40,
+      "ha_saved": 131.2,
+      "r_pct": 3.5,
+      "cons": {
+        "gross": 1124.6,
+        "net": -1675.4,
+        "bcr": 0.4
+      },
+      "cent": {
+        "gross": 4685.8,
+        "net": 1885.8,
+        "bcr": 1.67
+      },
+      "high": {
+        "gross": 14994.6,
+        "net": 12194.6,
+        "bcr": 5.36
+      }
+    },
+    {
+      "enc_pct": 40,
+      "ha_saved": 131.2,
+      "r_pct": 8.0,
+      "cons": {
+        "gross": 497.9,
+        "net": -2302.1,
+        "bcr": 0.18
+      },
+      "cent": {
+        "gross": 2074.4,
+        "net": -725.6,
+        "bcr": 0.74
+      },
+      "high": {
+        "gross": 6638.2,
+        "net": 3838.2,
+        "bcr": 2.37
+      }
+    }
+  ],
+  "pov_presets": [
+    {
+      "id": "neutral",
+      "name": "Neutral Empirical Central",
+      "short": "Neutral Central",
+      "badge": "Baseline",
+      "color": "#1A6B6D",
+      "tagline": "Balanced midpoints anchored to 2024\u20132026 observed ridership, early-2026 court clearance, and dual-floodplain symmetry.",
+      "flip_factor": "Kanjurmarg land payout & Aarey flood-tail severity (\u20b90.6 \u2194 \u20b98.0 cr/ha/yr).",
+      "params": {
+        "r": 0.08,
+        "aarey_esv": 2.5,
+        "kanjur_esv": 1.8,
+        "land": 2359.7,
+        "credit": 1800.0,
+        "rev_ext_ben": 45.0,
+        "delay_2015": 1.0,
+        "delay_2020": 4.2,
+        "delay_rate": 3.42,
+        "overrun": 2800.0,
+        "enc": 0.25,
+        "scc": 8400.0,
+        "ridership": 2.0,
+        "grid_ef": 0.72
+      },
+      "computed": {
+        "af_40": 11.92,
+        "gpv_20": 6.05,
+        "opt1_abs_social_cr": 1597.7,
+        "opt2_2015": {
+          "fin_inc": 1493.7,
+          "esv_delta": -273.7,
+          "co2_delta": 64.5,
+          "total_inc": 1284.5,
+          "nsv": -1284.5
+        },
+        "opt3a_2015": {
+          "cap_net": 4359.7,
+          "opex_pv": 387.5,
+          "delay_cost": 1248.3,
+          "fin_inc": 5995.5,
+          "esv_delta": -14.3,
+          "co2_delta": 101.6,
+          "total_inc": 6082.9,
+          "nsv": -6082.9
+        },
+        "opt3b_2015": {
+          "cap_net": 4459.7,
+          "opex_pv": -536.6,
+          "delay_cost": 1248.3,
+          "fin_inc": 5171.4,
+          "esv_delta": -14.3,
+          "co2_delta": 101.6,
+          "total_inc": 5258.7,
+          "nsv": -5258.7
+        },
+        "opt3b_2020": {
+          "cap_net": 4859.7,
+          "opex_pv": -536.6,
+          "delay_cost": 5242.9,
+          "fin_inc": 9566.0,
+          "esv_delta": -14.3,
+          "co2_delta": 101.6,
+          "total_inc": 9653.3,
+          "nsv": -9653.3
+        },
+        "actual_2014_26": {
+          "rf_pv": 1240.6,
+          "comm_pv": 89.4,
+          "gross_benefit": 1330.1,
+          "daily_delay_15mo": 1561.4,
+          "nsv_daily": -231.4,
+          "overrun_full": 2800.0,
+          "nsv_full": -1469.9,
+          "bcr_full": 0.48
+        },
+        "carbon": {
+          "yr1_displaced_t": 38982.0,
+          "yr1_emitted_t": 164102.0,
+          "yr1_net_co2_t": -125120.0,
+          "breakeven_ridership_lakh": 10.75
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 75.0,
+          "kanjur_41ha_yr_cr": 73.8,
+          "diff_yr_cr": 1.2
+        }
+      }
+    },
+    {
+      "id": "mmrcl",
+      "name": "MMRCL / Transit Urgency Engineer",
+      "short": "MMRCL / Transit",
+      "badge": "Pro-Aarey",
+      "color": "#445B7E",
+      "tagline": "Prioritizes rapid commissioning, DPR 13.9L/day ridership welfare (\u20b95.87 cr/day delay), and high social discount rate (10%).",
+      "flip_factor": "Observed 2.0L/day ridership lowers early welfare loss from \u20b93.05 to \u20b90.44 cr/day and flips Year-1 CO\u2082 negative.",
+      "params": {
+        "r": 0.1,
+        "aarey_esv": 0.6,
+        "kanjur_esv": 1.8,
+        "land": 3100.0,
+        "credit": 1200.0,
+        "rev_ext_ben": 45.0,
+        "delay_2015": 2.0,
+        "delay_2020": 4.5,
+        "delay_rate": 5.87,
+        "overrun": 4200.0,
+        "enc": 0.1,
+        "scc": 4200.0,
+        "ridership": 13.9,
+        "grid_ef": 0.72
+      },
+      "computed": {
+        "af_40": 9.78,
+        "gpv_20": 4.46,
+        "opt1_abs_social_cr": 877.7,
+        "opt2_2015": {
+          "fin_inc": 1740.6,
+          "esv_delta": -53.9,
+          "co2_delta": 32.2,
+          "total_inc": 1718.9,
+          "nsv": -1718.9
+        },
+        "opt3a_2015": {
+          "cap_net": 5700.0,
+          "opex_pv": 317.8,
+          "delay_cost": 4285.1,
+          "fin_inc": 10302.9,
+          "esv_delta": 545.7,
+          "co2_delta": 50.8,
+          "total_inc": 10899.4,
+          "nsv": -10899.4
+        },
+        "opt3b_2015": {
+          "cap_net": 5800.0,
+          "opex_pv": -440.1,
+          "delay_cost": 4285.1,
+          "fin_inc": 9645.0,
+          "esv_delta": 545.7,
+          "co2_delta": 50.8,
+          "total_inc": 10241.5,
+          "nsv": -10241.5
+        },
+        "opt3b_2020": {
+          "cap_net": 6200.0,
+          "opex_pv": -440.1,
+          "delay_cost": 9641.5,
+          "fin_inc": 15401.4,
+          "esv_delta": 545.7,
+          "co2_delta": 50.8,
+          "total_inc": 15997.9,
+          "nsv": -15997.9
+        },
+        "actual_2014_26": {
+          "rf_pv": 87.8,
+          "comm_pv": 17.6,
+          "gross_benefit": 105.4,
+          "daily_delay_15mo": 2680.0,
+          "nsv_daily": -2574.6,
+          "overrun_full": 4200.0,
+          "nsv_full": -4094.6,
+          "bcr_full": 0.03
+        },
+        "carbon": {
+          "yr1_displaced_t": 270927.0,
+          "yr1_emitted_t": 232160.0,
+          "yr1_net_co2_t": 38767.0,
+          "breakeven_ridership_lakh": 10.75
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 18.0,
+          "kanjur_41ha_yr_cr": 73.8,
+          "diff_yr_cr": -55.8
+        }
+      }
+    },
+    {
+      "id": "ecologist",
+      "name": "Save Aarey / Urban Forest Ecologist",
+      "short": "Forest Ecologist",
+      "badge": "Anti-Aarey",
+      "color": "#4B7957",
+      "tagline": "Applies Ramsey ecological discounting (3.5%), high Mithi flood & corridor value (\u20b98/ha/yr), \u20b90 sovereign transfer, and 40% encroachment risk.",
+      "flip_factor": "Kanjurmarg's 41 ha CRZ-1B coastal wetland externality & +125k tCO\u2082 embodied carbon narrow the site-swap advantage.",
+      "params": {
+        "r": 0.035,
+        "aarey_esv": 8.0,
+        "kanjur_esv": 0.5,
+        "land": 0.0,
+        "credit": 2500.0,
+        "rev_ext_ben": 45.0,
+        "delay_2015": 0.25,
+        "delay_2020": 3.5,
+        "delay_rate": 2.4,
+        "overrun": 1500.0,
+        "enc": 0.4,
+        "scc": 16000.0,
+        "ridership": 2.0,
+        "grid_ef": 0.72
+      },
+      "computed": {
+        "af_40": 21.36,
+        "gpv_20": 13.8,
+        "opt1_abs_social_cr": 5831.7,
+        "opt2_2015": {
+          "fin_inc": 1476.4,
+          "esv_delta": -1568.3,
+          "co2_delta": 122.8,
+          "total_inc": 30.8,
+          "nsv": -30.8
+        },
+        "opt3a_2015": {
+          "cap_net": 1300.0,
+          "opex_pv": 694.0,
+          "delay_cost": 219.0,
+          "fin_inc": 2213.0,
+          "esv_delta": -4687.4,
+          "co2_delta": 193.6,
+          "total_inc": -2280.8,
+          "nsv": 2280.8
+        },
+        "opt3b_2015": {
+          "cap_net": 1400.0,
+          "opex_pv": -961.0,
+          "delay_cost": 219.0,
+          "fin_inc": 658.0,
+          "esv_delta": -4687.4,
+          "co2_delta": 193.6,
+          "total_inc": -3835.9,
+          "nsv": 3835.9
+        },
+        "opt3b_2020": {
+          "cap_net": 1800.0,
+          "opex_pv": -961.0,
+          "delay_cost": 3066.0,
+          "fin_inc": 3905.0,
+          "esv_delta": -4687.4,
+          "co2_delta": 193.6,
+          "total_inc": -588.9,
+          "nsv": 588.9
+        },
+        "actual_2014_26": {
+          "rf_pv": 14482.1,
+          "comm_pv": 512.5,
+          "gross_benefit": 14994.6,
+          "daily_delay_15mo": 1095.8,
+          "nsv_daily": 13898.8,
+          "overrun_full": 1500.0,
+          "nsv_full": 13494.6,
+          "bcr_full": 10.0
+        },
+        "carbon": {
+          "yr1_displaced_t": 38982.0,
+          "yr1_emitted_t": 164102.0,
+          "yr1_net_co2_t": -125120.0,
+          "breakeven_ridership_lakh": 10.75
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 240.0,
+          "kanjur_41ha_yr_cr": 20.5,
+          "diff_yr_cr": 219.5
+        }
+      }
+    },
+    {
+      "id": "planner",
+      "name": "Integrated Network Planner (Sanjay Kumar)",
+      "short": "Network Planner",
+      "badge": "Multi-Line Hub",
+      "color": "#B58129",
+      "tagline": "Credits full multi-line depot consolidation (\u20b93,000 cr), \u20b90 state land transfer, and Kanjurmarg passenger interchange benefits (\u20b975 cr/yr).",
+      "flip_factor": "Even a modest 0.5 yr delay + \u20b92,200 cr connector + \u20b9350 cr stations consume the \u20b93,000 cr hub credit.",
+      "params": {
+        "r": 0.06,
+        "aarey_esv": 3.0,
+        "kanjur_esv": 0.8,
+        "land": 0.0,
+        "credit": 3000.0,
+        "rev_ext_ben": 75.0,
+        "delay_2015": 0.5,
+        "delay_2020": 3.8,
+        "delay_rate": 3.0,
+        "overrun": 2000.0,
+        "enc": 0.25,
+        "scc": 8400.0,
+        "ridership": 6.0,
+        "grid_ef": 0.535
+      },
+      "computed": {
+        "af_40": 15.05,
+        "gpv_20": 8.51,
+        "opt1_abs_social_cr": 2057.5,
+        "opt2_2015": {
+          "fin_inc": 1479.0,
+          "esv_delta": -414.4,
+          "co2_delta": 64.5,
+          "total_inc": 1129.1,
+          "nsv": -1129.1
+        },
+        "opt3a_2015": {
+          "cap_net": 800.0,
+          "opex_pv": 489.0,
+          "delay_cost": 547.5,
+          "fin_inc": 1836.5,
+          "esv_delta": -860.6,
+          "co2_delta": 101.6,
+          "total_inc": 1077.5,
+          "nsv": -1077.5
+        },
+        "opt3b_2015": {
+          "cap_net": 900.0,
+          "opex_pv": -1128.5,
+          "delay_cost": 547.5,
+          "fin_inc": 319.0,
+          "esv_delta": -860.6,
+          "co2_delta": 101.6,
+          "total_inc": -440.0,
+          "nsv": 440.0
+        },
+        "opt3b_2020": {
+          "cap_net": 1300.0,
+          "opex_pv": -1128.5,
+          "delay_cost": 4161.0,
+          "fin_inc": 4332.5,
+          "esv_delta": -860.6,
+          "co2_delta": 101.6,
+          "total_inc": 3573.5,
+          "nsv": -3573.5
+        },
+        "actual_2014_26": {
+          "rf_pv": 2093.8,
+          "comm_pv": 135.4,
+          "gross_benefit": 2229.2,
+          "daily_delay_15mo": 1369.7,
+          "nsv_daily": 859.5,
+          "overrun_full": 2000.0,
+          "nsv_full": 229.2,
+          "bcr_full": 1.11
+        },
+        "carbon": {
+          "yr1_displaced_t": 116947.0,
+          "yr1_emitted_t": 130412.0,
+          "yr1_net_co2_t": -13465.0,
+          "breakeven_ridership_lakh": 6.95
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 90.0,
+          "kanjur_41ha_yr_cr": 32.8,
+          "diff_yr_cr": 57.2
+        }
+      }
+    },
+    {
+      "id": "hydrologist",
+      "name": "Mumbai Dual-Floodplain Hydrologist",
+      "short": "Flood Hydrologist",
+      "badge": "Dual Risk",
+      "color": "#0F766E",
+      "tagline": "Weights BOTH Mithi headwaters (\u20b97.5/ha/yr) and Thane Creek intertidal salt pans (\u20b95.5/ha/yr) at low Ramsey discounting (3.5%).",
+      "flip_factor": "Both floodplains carry comparable risk; winning 328 ha Reserve Forest status matters far more than swapping one sponge for another.",
+      "params": {
+        "r": 0.035,
+        "aarey_esv": 7.5,
+        "kanjur_esv": 5.5,
+        "land": 2359.7,
+        "credit": 1800.0,
+        "rev_ext_ben": 45.0,
+        "delay_2015": 1.0,
+        "delay_2020": 4.2,
+        "delay_rate": 3.42,
+        "overrun": 2800.0,
+        "enc": 0.3,
+        "scc": 12000.0,
+        "ridership": 2.0,
+        "grid_ef": 0.72
+      },
+      "computed": {
+        "af_40": 21.36,
+        "gpv_20": 13.8,
+        "opt1_abs_social_cr": 5509.7,
+        "opt2_2015": {
+          "fin_inc": 1588.0,
+          "esv_delta": -1470.3,
+          "co2_delta": 92.1,
+          "total_inc": 209.8,
+          "nsv": -209.8
+        },
+        "opt3a_2015": {
+          "cap_net": 4359.7,
+          "opex_pv": 694.0,
+          "delay_cost": 1248.3,
+          "fin_inc": 6302.0,
+          "esv_delta": 10.7,
+          "co2_delta": 145.2,
+          "total_inc": 6457.9,
+          "nsv": -6457.9
+        },
+        "opt3b_2015": {
+          "cap_net": 4459.7,
+          "opex_pv": -961.0,
+          "delay_cost": 1248.3,
+          "fin_inc": 4747.0,
+          "esv_delta": 10.7,
+          "co2_delta": 145.2,
+          "total_inc": 4902.9,
+          "nsv": -4902.9
+        },
+        "opt3b_2020": {
+          "cap_net": 4859.7,
+          "opex_pv": -961.0,
+          "delay_cost": 5242.9,
+          "fin_inc": 9141.6,
+          "esv_delta": 10.7,
+          "co2_delta": 145.2,
+          "total_inc": 9297.4,
+          "nsv": -9297.4
+        },
+        "actual_2014_26": {
+          "rf_pv": 10182.7,
+          "comm_pv": 480.5,
+          "gross_benefit": 10663.2,
+          "daily_delay_15mo": 1561.4,
+          "nsv_daily": 9101.7,
+          "overrun_full": 2800.0,
+          "nsv_full": 7863.2,
+          "bcr_full": 3.81
+        },
+        "carbon": {
+          "yr1_displaced_t": 38982.0,
+          "yr1_emitted_t": 164102.0,
+          "yr1_net_co2_t": -125120.0,
+          "breakeven_ridership_lakh": 10.75
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 225.0,
+          "kanjur_41ha_yr_cr": 225.5,
+          "diff_yr_cr": -0.5
+        }
+      }
+    },
+    {
+      "id": "fiscal",
+      "name": "State Finance Auditor (Manoj Saunik)",
+      "short": "Finance Auditor",
+      "badge": "Fiscal Risk",
+      "color": "#C0553A",
+      "tagline": "Prices worst-case private claimant salt-pan land risk (\u20b97,862 cr), 2-yr ex-ante / 4.5-yr ex-post legal delays, and conservative fiscal rates.",
+      "flip_factor": "If sovereign transfer resolves title at \u20b90 (as occurred for Line 6 in early 2026), Kanjurmarg's penalty shrinks by \u20b97,862 cr.",
+      "params": {
+        "r": 0.08,
+        "aarey_esv": 1.5,
+        "kanjur_esv": 1.5,
+        "land": 7862.0,
+        "credit": 1400.0,
+        "rev_ext_ben": 45.0,
+        "delay_2015": 2.0,
+        "delay_2020": 4.5,
+        "delay_rate": 4.5,
+        "overrun": 3500.0,
+        "enc": 0.15,
+        "scc": 6000.0,
+        "ridership": 2.0,
+        "grid_ef": 0.72
+      },
+      "computed": {
+        "af_40": 11.92,
+        "gpv_20": 6.05,
+        "opt1_abs_social_cr": 1239.0,
+        "opt2_2015": {
+          "fin_inc": 1612.0,
+          "esv_delta": -164.2,
+          "co2_delta": 46.1,
+          "total_inc": 1493.8,
+          "nsv": -1493.8
+        },
+        "opt3a_2015": {
+          "cap_net": 10262.0,
+          "opex_pv": 387.5,
+          "delay_cost": 3285.0,
+          "fin_inc": 13934.5,
+          "esv_delta": 196.8,
+          "co2_delta": 72.6,
+          "total_inc": 14203.9,
+          "nsv": -14203.9
+        },
+        "opt3b_2015": {
+          "cap_net": 10362.0,
+          "opex_pv": -536.6,
+          "delay_cost": 3285.0,
+          "fin_inc": 13110.4,
+          "esv_delta": 196.8,
+          "co2_delta": 72.6,
+          "total_inc": 13379.7,
+          "nsv": -13379.7
+        },
+        "opt3b_2020": {
+          "cap_net": 10762.0,
+          "opex_pv": -536.6,
+          "delay_cost": 7391.2,
+          "fin_inc": 17616.6,
+          "esv_delta": 196.8,
+          "co2_delta": 72.6,
+          "total_inc": 17886.0,
+          "nsv": -17886.0
+        },
+        "actual_2014_26": {
+          "rf_pv": 446.6,
+          "comm_pv": 53.7,
+          "gross_benefit": 500.3,
+          "daily_delay_15mo": 2054.5,
+          "nsv_daily": -1554.2,
+          "overrun_full": 3500.0,
+          "nsv_full": -2999.7,
+          "bcr_full": 0.14
+        },
+        "carbon": {
+          "yr1_displaced_t": 38982.0,
+          "yr1_emitted_t": 164102.0,
+          "yr1_net_co2_t": -125120.0,
+          "breakeven_ridership_lakh": 10.75
+        },
+        "esv_symmetry": {
+          "aarey_30ha_yr_cr": 45.0,
+          "kanjur_41ha_yr_cr": 61.5,
+          "diff_yr_cr": -16.5
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1_overrun",
+      "camp": "pro-aarey",
+      "speaker": "Pro-Aarey / Political Narrative",
+      "claim_text": "\u201cAarey protests caused Line 3's entire \u20b914,140 cr cost escalation (\u20b923,136 \u2192 \u20b937,276 cr).\u201d",
+      "verdict_badge": "False (~20% share)",
+      "verdict_type": "refuted",
+      "what_holds": "The 31-month stay did create a real incremental cost of \u20b91,500\u2013\u20b94,200 cr (central \u20b92,800 cr, 19.8% of total overrun).",
+      "what_fails": "Hard basalt TBM & 8-coach station scope (36.1%), COVID-19 (24.0%), and macro/GST/FX (20.1%) caused 80.2% of the overrun.",
+      "test_preset": {
+        "overrun": 2800.0,
+        "delay_rate": 3.42
+      },
+      "highlight_metric": "overrun_share",
+      "stress_controls": [
+        "overrun",
+        "delay_rate"
+      ]
+    },
+    {
+      "id": "c2_daily_cost",
+      "camp": "pro-aarey",
+      "speaker": "MMRCL Court Affidavits",
+      "claim_text": "\u201cEvery day the Aarey depot is delayed costs the public \u20b95.87 crore.\u201d",
+      "verdict_badge": "Upper Bound Only",
+      "verdict_type": "mixed",
+      "what_holds": "Fiscal idling + overheads (~\u20b92.0 cr/day) + JICA ODA interest (~\u20b90.82 cr/day) + DPR-projected welfare (~\u20b93.05 cr/day) sum to \u20b95.87 cr/day.",
+      "what_fails": "Actual observed ridership (~2.0L/day, ~14% of DPR) cuts early-year welfare to ~\u20b90.44 cr/day, making realistic total ~\u20b93.42 cr/day \u2014 and 16 mo overlapped COVID-19.",
+      "test_preset": {
+        "delay_rate": 3.42,
+        "ridership": 2.0
+      },
+      "highlight_metric": "daily_delay",
+      "stress_controls": [
+        "delay_rate",
+        "ridership"
+      ]
+    },
+    {
+      "id": "c3_co2_offset",
+      "camp": "pro-aarey",
+      "speaker": "MMRCL Environmental Defense",
+      "claim_text": "\u201cLine 3 saves 2.61 lakh tonnes CO\u2082/yr \u2014 offsetting 2,700 felled trees within months.\u201d",
+      "verdict_badge": "Double Omission",
+      "verdict_type": "mixed",
+      "what_holds": "Direct tree carbon loss (~4,023 tCO\u2082 gross 40-yr debt) is genuinely small compared to concrete/steel and high-ridership transit savings.",
+      "what_fails": "2.61L tCO\u2082/yr equals gross displaced road emissions (270.9k t at 13.9L/day) with zero deduction for 220 GWh/yr coal-grid HVAC/traction. At 2.0L/day, Line 3 emits +125.1k tCO\u2082/yr net.",
+      "test_preset": {
+        "ridership": 2.0,
+        "grid_ef": 0.72
+      },
+      "highlight_metric": "yr1_net_co2",
+      "stress_controls": [
+        "ridership",
+        "grid_ef"
+      ]
+    },
+    {
+      "id": "c4_kanjur_risk",
+      "camp": "pro-aarey",
+      "speaker": "Manoj Saunik Committee (2020)",
+      "claim_text": "\u201cKanjurmarg salt-pan land faces years of title litigation and costly marshy ground stabilization.\u201d",
+      "verdict_badge": "Vindicated (2026)",
+      "verdict_type": "supported",
+      "what_holds": "Bombay HC/SC only cleared Kanjurmarg salt-pan land (for Line 6) in early 2026, and the 2024 civil contract required \u20b9509\u2013\u20b9547 cr for just 15 ha incl. earthfill.",
+      "what_fails": "Downplays the 2015 parallel-resolution option: clearing title during 2016\u20132020 tunneling could have avoided mid-project critical-path delay.",
+      "test_preset": {
+        "land": 3100.0,
+        "delay_2020": 4.2
+      },
+      "highlight_metric": "opt3b_2020_nsv",
+      "stress_controls": [
+        "land",
+        "delay_2020"
+      ]
+    },
+    {
+      "id": "c5_sgnp_146cr",
+      "camp": "anti-aarey",
+      "speaker": "Save Aarey / Ecological Citations",
+      "claim_text": "\u201cUrban forest value is \u20b9146 cr/ha (per IIT Bombay SGNP study), making 30 ha worth \u20b94,380 cr.\u201d",
+      "verdict_badge": "Average\u2260Marginal",
+      "verdict_type": "mixed",
+      "what_holds": "Aarey's Mithi headwater flood retention, UHI cooling, and corridor biodiversity are real and tail-heavy (modern-2005 flood repeat: \u20b920,000 cr insured loss).",
+      "what_fails": "Linearly applying \u20b9146 cr/ha misallocates park-wide tourism (\u20b915,721 cr/yr) and Tulsi/Vihar drinking-water reservoirs to a fringe plot. Marginal central PV is \u20b9894 cr (r=8%) to \u20b91,602 cr (r=3.5%).",
+      "test_preset": {
+        "aarey_esv": 2.5,
+        "r": 0.08
+      },
+      "highlight_metric": "aarey_esv_pv",
+      "stress_controls": [
+        "aarey_esv",
+        "r"
+      ]
+    },
+    {
+      "id": "c6_kanjur_green",
+      "camp": "anti-aarey",
+      "speaker": "Anti-Aarey / Relocation Advocates",
+      "claim_text": "\u201cMoving the depot to Kanjurmarg is an unambiguous environmental win.\u201d",
+      "verdict_badge": "False on Full LCA",
+      "verdict_type": "refuted",
+      "what_holds": "Preserves 30 ha of terrestrial forest fringe and wildlife corridor connectivity bordering SGNP.",
+      "what_fails": "Destroys 41 ha of CRZ-1B intertidal coastal salt-pan flood sponge (\u20b973.8 vs \u20b975.0 cr/yr \u2014 near dead heat!) AND adds +125,000 tCO\u2082 embodied carbon (31.1\u00d7 tree debt).",
+      "test_preset": {
+        "aarey_esv": 2.5,
+        "kanjur_esv": 1.8,
+        "scc": 8400.0
+      },
+      "highlight_metric": "esv_sym_diff",
+      "stress_controls": [
+        "aarey_esv",
+        "kanjur_esv",
+        "scc"
+      ]
+    },
+    {
+      "id": "c7_integrated_hub",
+      "camp": "anti-aarey",
+      "speaker": "Sanjay Kumar Panel (2021)",
+      "claim_text": "\u201cAn integrated multi-line depot at Kanjurmarg saves \u20b91,500\u2013\u20b94,600 cr and optimizes the network.\u201d",
+      "verdict_badge": "Partial (Offset by Connector)",
+      "verdict_type": "mixed",
+      "what_holds": "Avoiding duplicate standalone depots (e.g., Line 6's \u20b9547 cr depot) and land footprints yields genuine capital credits of \u20b91,200\u2013\u20b93,000 cr.",
+      "what_fails": "The ~5 km connector (\u20b92,200 cr), extra stabilization (\u20b91,350 cr), and stations (\u20b9350 cr) exceed the central \u20b91,800 cr credit even at \u20b90 land and 0 yr delay (NSV: \u2212\u20b9451 cr).",
+      "test_preset": {
+        "land": 0.0,
+        "delay_2015": 0.0,
+        "credit": 3000.0,
+        "rev_ext_ben": 75.0
+      },
+      "highlight_metric": "opt3b_2015_nsv",
+      "stress_controls": [
+        "land",
+        "credit",
+        "delay_2015",
+        "rev_ext_ben"
+      ]
+    },
+    {
+      "id": "c8_812_acres",
+      "camp": "anti-aarey",
+      "speaker": "Institutional / Option-Value Defense",
+      "claim_text": "\u201cEven losing the depot, protests paid off by winning 812 acres (328 ha) of Reserve Forest protection.\u201d",
+      "verdict_badge": "Conditional (r & Flood Tail)",
+      "verdict_type": "mixed",
+      "what_holds": "Protecting 328 ha + canceling 3 ha commercial land yields \u20b92,989 cr PV at r=3.5% (25% encroachment, central ESV) \u2014 beating the \u20b92,800 cr overrun (BCR 1.07\u00d7).",
+      "what_fails": "At r=8.0% central assumptions, BCR drops to 0.48\u00d7 (\u2212\u20b91,470 cr net). Only breaks even via ecological discounting, \u2265\u20b98 cr/ha/yr flood-tail risk, or >25% avoided encroachment.",
+      "test_preset": {
+        "r": 0.035,
+        "enc": 0.25,
+        "aarey_esv": 2.5,
+        "overrun": 2800.0
+      },
+      "highlight_metric": "actual_nsv_full",
+      "stress_controls": [
+        "r",
+        "enc",
+        "aarey_esv",
+        "overrun"
+      ]
+    }
+  ],
+  "mc": {
+    "verdicts": {
+      "v1_dd_exante_2015": {
+        "mean": -1341.1,
+        "std": 452.0,
+        "p05": -1956.0,
+        "p10": -1826.0,
+        "p25": -1618.4,
+        "median": -1402.7,
+        "p75": -1151.7,
+        "p90": -792.9,
+        "p95": -460.2,
+        "prob_positive_pct": 1.7
+      },
+      "v2a_kanjur_exante_2015_deadrun": {
+        "mean": -6431.1,
+        "std": 2682.4,
+        "p05": -11233.8,
+        "p10": -10106.9,
+        "p25": -8077.0,
+        "median": -6377.0,
+        "p75": -4370.8,
+        "p90": -3159.3,
+        "p95": -2508.8,
+        "prob_positive_pct": 0.4
+      },
+      "v2b_kanjur_exante_2015_revext": {
+        "mean": -5453.5,
+        "std": 2689.5,
+        "p05": -10248.6,
+        "p10": -9128.6,
+        "p25": -7113.4,
+        "median": -5402.5,
+        "p75": -3408.4,
+        "p90": -2169.8,
+        "p95": -1520.0,
+        "prob_positive_pct": 1.1
+      },
+      "v2b_conditional_free_land": {
+        "mean": -3085.7,
+        "std": 1507.7,
+        "p05": -5536.3,
+        "p10": -4902.7,
+        "p25": -3991.4,
+        "median": -3060.3,
+        "p75": -2191.2,
+        "p90": -1370.1,
+        "p95": -693.9,
+        "prob_positive_pct": 2.8
+      },
+      "v2b_conditional_paid_land": {
+        "mean": -6994.3,
+        "std": 2106.8,
+        "p05": -10859.9,
+        "p10": -9976.0,
+        "p25": -8304.9,
+        "median": -6670.1,
+        "p75": -5582.0,
+        "p90": -4684.1,
+        "p95": -4097.0,
+        "prob_positive_pct": 0.1
+      },
+      "v3_kanjur_expost_2020_revext": {
+        "mean": -10146.7,
+        "std": 2859.5,
+        "p05": -15139.3,
+        "p10": -13986.4,
+        "p25": -12037.7,
+        "median": -10019.1,
+        "p75": -8048.6,
+        "p90": -6564.5,
+        "p95": -5842.9,
+        "prob_positive_pct": 0.0
+      },
+      "v4a_actual_protest_daily_delay": {
+        "mean": 270.2,
+        "std": 2193.4,
+        "p05": -1826.2,
+        "p10": -1559.4,
+        "p25": -1072.2,
+        "median": -361.1,
+        "p75": 896.6,
+        "p90": 2866.1,
+        "p95": 4571.3,
+        "prob_positive_pct": 40.6
+      },
+      "v4b_actual_protest_full_overrun": {
+        "mean": -729.2,
+        "std": 2205.0,
+        "p05": -2943.6,
+        "p10": -2635.9,
+        "p25": -2087.9,
+        "median": -1340.1,
+        "p75": -54.9,
+        "p90": 1849.0,
+        "p95": 3581.7,
+        "prob_positive_pct": 24.3
+      }
+    },
+    "histograms": {
+      "v1_dd_exante_2015": {
+        "xmin": -2200,
+        "xmax": 1600,
+        "bins": 48,
+        "edges": [
+          -2200.0,
+          -2120.8,
+          -2041.7,
+          -1962.5,
+          -1883.3,
+          -1804.2,
+          -1725.0,
+          -1645.8,
+          -1566.7,
+          -1487.5,
+          -1408.3,
+          -1329.2,
+          -1250.0,
+          -1170.8,
+          -1091.7,
+          -1012.5,
+          -933.3,
+          -854.2,
+          -775.0,
+          -695.8,
+          -616.7,
+          -537.5,
+          -458.3,
+          -379.2,
+          -300.0,
+          -220.8,
+          -141.7,
+          -62.5,
+          16.7,
+          95.8,
+          175.0,
+          254.2,
+          333.3,
+          412.5,
+          491.7,
+          570.8,
+          650.0,
+          729.2,
+          808.3,
+          887.5,
+          966.7,
+          1045.8,
+          1125.0,
+          1204.2,
+          1283.3,
+          1362.5,
+          1441.7,
+          1520.8,
+          1600.0
+        ],
+        "counts": [
+          164,
+          137,
+          172,
+          274,
+          375,
+          494,
+          610,
+          864,
+          887,
+          955,
+          891,
+          815,
+          728,
+          536,
+          408,
+          274,
+          251,
+          201,
+          134,
+          125,
+          114,
+          94,
+          75,
+          69,
+          51,
+          53,
+          41,
+          44,
+          35,
+          29,
+          24,
+          21,
+          14,
+          14,
+          4,
+          7,
+          8,
+          2,
+          1,
+          2,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "v2b_kanjur_exante_2015_revext": {
+        "xmin": -12000,
+        "xmax": 4500,
+        "bins": 48,
+        "edges": [
+          -12000.0,
+          -11656.2,
+          -11312.5,
+          -10968.8,
+          -10625.0,
+          -10281.2,
+          -9937.5,
+          -9593.8,
+          -9250.0,
+          -8906.2,
+          -8562.5,
+          -8218.8,
+          -7875.0,
+          -7531.2,
+          -7187.5,
+          -6843.8,
+          -6500.0,
+          -6156.2,
+          -5812.5,
+          -5468.8,
+          -5125.0,
+          -4781.2,
+          -4437.5,
+          -4093.8,
+          -3750.0,
+          -3406.2,
+          -3062.5,
+          -2718.8,
+          -2375.0,
+          -2031.2,
+          -1687.5,
+          -1343.8,
+          -1000.0,
+          -656.2,
+          -312.5,
+          31.2,
+          375.0,
+          718.8,
+          1062.5,
+          1406.2,
+          1750.0,
+          2093.8,
+          2437.5,
+          2781.2,
+          3125.0,
+          3468.8,
+          3812.5,
+          4156.2,
+          4500.0
+        ],
+        "counts": [
+          139,
+          60,
+          76,
+          96,
+          115,
+          142,
+          143,
+          160,
+          197,
+          222,
+          243,
+          193,
+          275,
+          362,
+          426,
+          461,
+          501,
+          564,
+          542,
+          474,
+          432,
+          398,
+          429,
+          408,
+          444,
+          421,
+          449,
+          403,
+          349,
+          262,
+          207,
+          125,
+          77,
+          56,
+          42,
+          22,
+          20,
+          24,
+          17,
+          10,
+          5,
+          4,
+          1,
+          3,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "v3_kanjur_expost_2020_revext": {
+        "xmin": -17000,
+        "xmax": 1200,
+        "bins": 48,
+        "edges": [
+          -17000.0,
+          -16620.8,
+          -16241.7,
+          -15862.5,
+          -15483.3,
+          -15104.2,
+          -14725.0,
+          -14345.8,
+          -13966.7,
+          -13587.5,
+          -13208.3,
+          -12829.2,
+          -12450.0,
+          -12070.8,
+          -11691.7,
+          -11312.5,
+          -10933.3,
+          -10554.2,
+          -10175.0,
+          -9795.8,
+          -9416.7,
+          -9037.5,
+          -8658.3,
+          -8279.2,
+          -7900.0,
+          -7520.8,
+          -7141.7,
+          -6762.5,
+          -6383.3,
+          -6004.2,
+          -5625.0,
+          -5245.8,
+          -4866.7,
+          -4487.5,
+          -4108.3,
+          -3729.2,
+          -3350.0,
+          -2970.8,
+          -2591.7,
+          -2212.5,
+          -1833.3,
+          -1454.2,
+          -1075.0,
+          -695.8,
+          -316.7,
+          62.5,
+          441.7,
+          820.8,
+          1200.0
+        ],
+        "counts": [
+          170,
+          65,
+          83,
+          94,
+          96,
+          120,
+          163,
+          226,
+          196,
+          236,
+          289,
+          352,
+          373,
+          426,
+          446,
+          446,
+          457,
+          535,
+          520,
+          519,
+          514,
+          473,
+          453,
+          420,
+          406,
+          400,
+          364,
+          303,
+          268,
+          197,
+          113,
+          78,
+          69,
+          45,
+          16,
+          23,
+          19,
+          8,
+          6,
+          5,
+          6,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "v4b_actual_protest_full_overrun": {
+        "xmin": -6500,
+        "xmax": 11500,
+        "bins": 48,
+        "edges": [
+          -6500.0,
+          -6125.0,
+          -5750.0,
+          -5375.0,
+          -5000.0,
+          -4625.0,
+          -4250.0,
+          -3875.0,
+          -3500.0,
+          -3125.0,
+          -2750.0,
+          -2375.0,
+          -2000.0,
+          -1625.0,
+          -1250.0,
+          -875.0,
+          -500.0,
+          -125.0,
+          250.0,
+          625.0,
+          1000.0,
+          1375.0,
+          1750.0,
+          2125.0,
+          2500.0,
+          2875.0,
+          3250.0,
+          3625.0,
+          4000.0,
+          4375.0,
+          4750.0,
+          5125.0,
+          5500.0,
+          5875.0,
+          6250.0,
+          6625.0,
+          7000.0,
+          7375.0,
+          7750.0,
+          8125.0,
+          8500.0,
+          8875.0,
+          9250.0,
+          9625.0,
+          10000.0,
+          10375.0,
+          10750.0,
+          11125.0,
+          11500.0
+        ],
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          52,
+          234,
+          503,
+          857,
+          1151,
+          1251,
+          1212,
+          892,
+          719,
+          534,
+          460,
+          371,
+          276,
+          249,
+          188,
+          164,
+          113,
+          108,
+          94,
+          80,
+          71,
+          74,
+          42,
+          34,
+          39,
+          30,
+          27,
+          20,
+          16,
+          22,
+          15,
+          15,
+          13,
+          10,
+          15,
+          5,
+          5,
+          6,
+          2,
+          3,
+          28
+        ]
+      }
+    },
+    "tornado": {
+      "v2b_base_cr": -5258.7,
+      "v2b_swings": [
+        {
+          "label": "Kanjurmarg Land Payout (\u20b90 \u2194 \u20b97,862 cr)",
+          "val_lo": -2899.0,
+          "val_hi": -10761.0,
+          "span": 7862.0
+        },
+        {
+          "label": "Ex-Ante Delay (0.0 \u2194 2.5 yrs)",
+          "val_lo": -4010.4,
+          "val_hi": -7131.2,
+          "span": 3120.8
+        },
+        {
+          "label": "Aarey Marginal ESV (\u20b90.6 \u2194 \u20b98.0 cr/ha/yr)",
+          "val_lo": -5938.4,
+          "val_hi": -3291.1,
+          "span": 2647.3
+        },
+        {
+          "label": "Kanjurmarg Wetland ESV (\u20b90.4 \u2194 \u20b95.5 cr/ha/yr)",
+          "val_lo": -4574.2,
+          "val_hi": -7067.7,
+          "span": 2493.5
+        },
+        {
+          "label": "Shared-Depot Credit (\u20b91,200 \u2194 \u20b93,000 cr)",
+          "val_lo": -5858.7,
+          "val_hi": -4058.7,
+          "span": 1800.0
+        },
+        {
+          "label": "Delay Cost Rate (\u20b92.2 \u2194 \u20b95.87 cr/day)",
+          "val_lo": -4813.4,
+          "val_hi": -6153.0,
+          "span": 1339.6
+        },
+        {
+          "label": "Rev-Ext Benefit (\u20b925 \u2194 \u20b975 cr/yr)",
+          "val_lo": -5497.2,
+          "val_hi": -4901.0,
+          "span": 596.2
+        },
+        {
+          "label": "Social Discount Rate (3.5% \u2194 10.0%)",
+          "val_lo": -4823.0,
+          "val_hi": -5357.8,
+          "span": 534.8
+        }
+      ],
+      "v4b_base_cr": -1469.9,
+      "v4b_swings": [
+        {
+          "label": "Aarey Marginal ESV (\u20b90.6 \u2194 \u20b98.0 cr/ha/yr)",
+          "val_lo": -2480.8,
+          "val_hi": 1456.2,
+          "span": 3937.0
+        },
+        {
+          "label": "Full Protest Overrun (\u20b91,500 \u2194 \u20b94,200 cr)",
+          "val_lo": -169.9,
+          "val_hi": -2869.9,
+          "span": 2700.0
+        },
+        {
+          "label": "Social Discount Rate (3.5% \u2194 10.0%)",
+          "val_lo": 188.7,
+          "val_hi": -1812.0,
+          "span": 2000.7
+        },
+        {
+          "label": "Counterfactual Encroach. (10% \u2194 40%)",
+          "val_lo": -2214.3,
+          "val_hi": -725.6,
+          "span": 1488.7
+        }
+      ]
+    },
+    "spearman": {
+      "v2b": {
+        "land": -0.773,
+        "delay_2015": -0.257,
+        "aarey_esv": 0.158,
+        "kanjur_esv": -0.157,
+        "credit": 0.129,
+        "r": -0.035
+      },
+      "v4b": {
+        "aarey_esv": 0.826,
+        "overrun": -0.393,
+        "enc": 0.221,
+        "r": -0.196
+      }
+    }
+  },
+  "sources": [
+    {
+      "title": "MMRCL DPR & Revised Estimates (2013/16, 2022, 2025)",
+      "detail": "\u20b923,136 cr \u2192 \u20b933,405.82 cr \u2192 \u20b937,276 cr; JICA ODA ~57.09% (1.15\u20131.80% p.a.); DPR 13.9L/day (2025) \u2192 17.0L/day (2031)."
+    },
+    {
+      "title": "U.P.S. Madan Expert Committee (August 2015)",
+      "detail": "Primary: Kanjurmarg integrated hub. Fallback: Aarey Double-Decker (20.82 ha, 446 trees vs 2,298, +\u20b9750 cr in 2015 INR)."
+    },
+    {
+      "title": "Manoj Saunik Committee (January 2020)",
+      "detail": "Warned of 4\u20135 yr relocation delay, \u20b9400 cr sunk Aarey civil cost, marshy soil stabilization, and up to \u20b97,862 cr private claimant risk."
+    },
+    {
+      "title": "Sanjay Kumar Committee (2021)",
+      "detail": "Evaluated multi-line Kanjurmarg integration (Lines 3, 6, 4) with \u20b91,500\u2013\u20b94,600 cr theoretical land/depot optimization."
+    },
+    {
+      "title": "Supreme Court & Judicial Records (2019\u20132026)",
+      "detail": "2,141 + 177 trees felled; ~50% survival audit on 20,000 saplings; Oct 2020 Sec 4 Reserve Forest (~812 acres); early 2026 Line 6 Kanjurmarg clearance."
+    },
+    {
+      "title": "2024\u20132026 Actuals (MMRCL / MMRDA)",
+      "detail": "Line 3 phased opening Oct 2024\u2013Oct 2025; actual weekday ridership 1.41\u20132.24L/day; Line 6 Kanjurmarg depot award \u20b9509\u2013\u20b9547.45 cr (15 ha)."
+    },
+    {
+      "title": "Prof. Haripriya Gundimeda (IIT Bombay, 2022)",
+      "detail": "SGNP valuation: \u20b915 lakh cr asset (\u20b9146 cr/ha), \u20b963,417 cr/yr; \u20b9514 cr/yr air/health; \u20b915,721 cr/yr recreation; \u20b912 cr/yr water."
+    },
+    {
+      "title": "IIT Bombay Modal Shift & LCA Literature",
+      "detail": "Modal shift shares (26% rail, 26% bus, 20% 2W, 20% auto/taxi, 8% car); UG metro embodied ~17,300 tCO\u2082/TKM vs elevated ~3,200 tCO\u2082/TKM."
+    },
+    {
+      "title": "Swiss Re Mumbai Flood Risk Baseline",
+      "detail": "2005 deluge \u20b92,250 cr insured loss (~$500M in 2005); modern-density repeat estimate ~\u20b920,000 cr insured loss."
+    }
+  ]
+}
